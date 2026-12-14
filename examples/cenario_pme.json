@@ -1,0 +1,29 @@
+{
+  "ambiente": {
+    "dados_origem_tb": 20,
+    "taxa_mudanca_diaria_pct": 5,
+    "reducao_dados_pct": 50,
+    "crescimento_anual_pct": 10,
+    "horizonte_anos": 3
+  },
+  "repositorios": [
+    {
+      "nome": "Repositório local (servidor com XFS)",
+      "tipo_midia": "disco",
+      "offsite": false,
+      "imutavel": true,
+      "block_clone": true,
+      "folga_pct": 20,
+      "retencao": { "pontos_diarios": 14, "semanais": 4, "mensais": 3 }
+    },
+    {
+      "nome": "Cópia offsite (object storage S3)",
+      "tipo_midia": "objeto",
+      "offsite": true,
+      "imutavel": true,
+      "block_clone": true,
+      "folga_pct": 10,
+      "retencao": { "pontos_diarios": 30, "mensais": 12, "anuais": 1 }
+    }
+  ]
+}
