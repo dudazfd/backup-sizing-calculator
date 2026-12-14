@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "backup-sizing-calculator"
+version = "0.1.0"
+description = "Estimativa de armazenamento de backup com retenção GFS e checagem da regra 3-2-1"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Maria Eduarda Ferreira Santos" }]
+
+[project.optional-dependencies]
+web = ["streamlit>=1.50"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+backup-sizing = "backup_sizing.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
